@@ -56,6 +56,10 @@ class TestColorizedString < Minitest::Test
     assert_equal "\033[5;34;41mThis is blue text on red\033[0m", ColorizedString['This is blue text on red'].blue.on_red.blink
   end
 
+  def test_red_blink_keeps_foreground_color
+    assert_equal "\033[5;31;49mTEST\033[0m", ColorizedString['TEST'].red.blink
+  end
+
   def test_uncolorize
     assert_equal 'This is uncolorized', ColorizedString['This is uncolorized'].blue.on_red.uncolorize
   end
